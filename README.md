@@ -14,6 +14,8 @@ Open `http://localhost:3000` in a browser. The Webdev project uses the same port
 
 The workflow in `.github/workflows/pages.yml` publishes the repository root on every push to `main`. In repository Settings → Pages, the source should be set to **GitHub Actions**. The site uses relative asset paths, so it works both at a repository Pages URL and on a custom domain.
 
+Live portfolio: [https://shafiujimoh.github.io/shafiu-jimoh-social-media-portfolio/](https://shafiujimoh.github.io/shafiu-jimoh-social-media-portfolio/)
+
 ## Updating content and evidence
 
 The verified evidence currently included in `public/assets/evidence/` was supplied in the Drive folder `SHAFIU SMM PORTFOLIO`. Keep the captions and date windows aligned with their screenshots. The period snapshots are deliberately not described as a controlled or causal before/after test.
