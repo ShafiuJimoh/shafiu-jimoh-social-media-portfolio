@@ -30,8 +30,17 @@
 - Use a current, professional, restrained visual system, standard readable fonts, coherent color grading, and smooth navigation/section transitions.
 - Verified on the published site: gallery opens, next/previous navigation changes screenshots, Escape closes the dialog, and all three supplied evidence images load.
 
-## [x] GitHub deployment
-- Create and publish the website in a new, separate GitHub repository; do not modify the existing public `Social-Media-Portfolio` repository because another AI agent is working there.
-- Add and verify GitHub Pages deployment, keeping the site viewable and the repository source available.
-- Test the site build/runtime, links, images, responsive layout, screenshot viewer, and deployment workflow before delivery.
-- Verified deployment workflow run: `45828417574` (success). Published root page, scripts, styles, route JSON, CV PDF, and three evidence screenshots returned HTTP 200.
+## [ ] Bolder, distinctive visual identity and typography
+- Replace the current color scheme and hues that read as generic or AI-generated with bolder, more unique color combinations that stand out while remaining professional and lively.
+- Use font styles and sizes that complement the chosen design.
+
+## [ ] Immersive interactive elements
+- Add fully immersive functions and elements that make the website stand out more, while retaining the existing portfolio content and making the experience accessible and usable on mobile.
+
+## [ ] Push and deploy the redesign
+- Push all completed changes to the new, separate GitHub repository and fully deploy the updated site.
+- Verify the latest deployment succeeds and that the public site, evidence images and interactive elements remain usable.
+
+## [x] Original GitHub Pages deployment
+- The first published site is in a new, separate repository; the existing public `Social-Media-Portfolio` repository was not modified.
+- The repository-root Pages workflow succeeded previously. Continue to verify the latest redesign deployment before marking the new deploy outcome complete.

@@ -241,3 +241,96 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.08 });
   document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
 }
+
+
+// Creative loop: keyboard-accessible tabs with a concise, useful readout.
+const loopStages = [
+  { stage:'STAGE 01 / OPEN', title:'Make the value clear in the first frame.', copy:'Open on a visual or question that tells viewers why this post is for them. Keep the first beat specific; skip the throat-clearing.', signal:'Early retention · swipe-away rate' },
+  { stage:'STAGE 02 / BUILD', title:'Make the payoff arrive.', copy:'Give the middle a reason to exist: a demonstration, reveal or answer. Remove setup the viewer already understands, and make each beat earn the next.', signal:'Average watch time · completion' },
+  { stage:'STAGE 03 / INVITE', title:'Give attention somewhere to go.', copy:'Choose one relevant next action: save a useful step, share a point of view, reply to a real question or visit a clearly prepared profile.', signal:'Shares · saves · useful replies · profile actions' }
+];
+const loopTabs = [...document.querySelectorAll('[data-loop-step]')];
+function selectLoop(index, focus = false) {
+  const stage = loopStages[index];
+  if (!stage) return;
+  loopTabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  document.querySelector('#loop-panel').setAttribute('aria-labelledby', `loop-tab-${index}`);
+  document.querySelector('#loop-panel').dataset.step = String(index);
+  document.querySelector('#loop-stage').textContent = stage.stage;
+  document.querySelector('#loop-step-title').textContent = stage.title;
+  document.querySelector('#loop-step-copy').textContent = stage.copy;
+  document.querySelector('#loop-step-signal').textContent = stage.signal;
+  document.querySelector('#loop-index-number').textContent = String(index + 1).padStart(2, '0');
+  if (focus) loopTabs[index].focus();
+}
+loopTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectLoop(index));
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? loopTabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + loopTabs.length) % loopTabs.length;
+    selectLoop(next, true);
+  });
+});
+
+// One-click script copying is a practical action, with visible and screen-reader feedback.
+const toast = document.querySelector('#action-toast');
+let toastTimer;
+async function copyScript(button) {
+  const card = button.closest('.script-card');
+  const parts = [...card.querySelectorAll('.script-beats > div')].map(beat => `${beat.querySelector('span').textContent}: ${beat.querySelector('p').textContent}`);
+  const text = `${card.querySelector('h3').innerText.replace(/\n/g, ' ')}\n\n${parts.join('\n\n')}`;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else {
+      const input = document.createElement('textarea'); input.value = text; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.append(input); input.select();
+      if (!document.execCommand('copy')) throw new Error('Copy unavailable'); input.remove();
+    }
+    toast.textContent = 'Script beats copied to clipboard';
+  } catch {
+    toast.textContent = 'Could not copy automatically — select the script text to copy';
+  }
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+}
+document.querySelectorAll('[data-copy-script]').forEach(button => button.addEventListener('click', () => copyScript(button)));
+
+// Scroll position and active chapter keep the navigation oriented without taking over the page.
+const progress = document.querySelector('#reading-progress');
+const progressFill = document.querySelector('#reading-progress-fill');
+const railFill = document.querySelector('#chapter-rail-fill');
+const chapterNumber = document.querySelector('#chapter-active');
+const chapterLinks = [...document.querySelectorAll('[data-chapter-link]')];
+let ticking = false;
+function updateReadingProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const value = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+  progressFill.style.transform = `scaleX(${value / 100})`;
+  progress.setAttribute('aria-valuenow', String(Math.round(value)));
+  if (railFill) railFill.style.height = `${Math.max(12.5, value)}%`;
+  ticking = false;
+}
+window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateReadingProgress); ticking = true; } }, { passive: true });
+window.addEventListener('resize', updateReadingProgress);
+updateReadingProgress();
+function activateChapter(id) {
+  const index = chapterLinks.findIndex(link => link.dataset.chapterLink === id);
+  chapterLinks.forEach(link => link.toggleAttribute('aria-current', link.dataset.chapterLink === id));
+  const active = chapterLinks[index];
+  if (active) active.setAttribute('aria-current', 'location');
+  if (chapterNumber && index >= 0) chapterNumber.textContent = String(index).padStart(2, '0');
+}
+if ('IntersectionObserver' in window) {
+  const sections = document.querySelectorAll('[data-chapter-section]');
+  const chapterObserver = new IntersectionObserver(entries => {
+    const current = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (current) activateChapter(current.target.id);
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, .15, .4] });
+  sections.forEach(section => chapterObserver.observe(section));
+}
