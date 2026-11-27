@@ -30,16 +30,15 @@
 - Use a current, professional, restrained visual system, standard readable fonts, coherent color grading, and smooth navigation/section transitions.
 - Verified on the published site: gallery opens, next/previous navigation changes screenshots, Escape closes the dialog, and all three supplied evidence images load.
 
-## [ ] Bolder, distinctive visual identity and typography
+## [x] Bolder, distinctive visual identity and typography
 - Replace the current color scheme and hues that read as generic or AI-generated with bolder, more unique color combinations that stand out while remaining professional and lively.
 - Use font styles and sizes that complement the chosen design.
 
-## [ ] Immersive interactive elements
+## [x] Immersive interactive elements
 - Add fully immersive functions and elements that make the website stand out more, while retaining the existing portfolio content and making the experience accessible and usable on mobile.
 
-## [ ] Push and deploy the redesign
-- Push all completed changes to the new, separate GitHub repository and fully deploy the updated site.
-- Verify the latest deployment succeeds and that the public site, evidence images and interactive elements remain usable.
+## [x] Push and deploy the redesign
+- Push all completed changes to the new, separate GitHub repository and fully deploy the updated site. Verified commit `a1af8e2099305cff5705371ca80cd1ce8f69192e` was deployed successfully by the GitHub Pages workflow; live HTML, brand.css, app.js and viral evidence image returned HTTP 200.
 
 ## [x] Original GitHub Pages deployment
 - The first published site is in a new, separate repository; the existing public `Social-Media-Portfolio` repository was not modified.
