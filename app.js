@@ -334,3 +334,37 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, .15, .4] });
   sections.forEach(section => chapterObserver.observe(section));
 }
+
+// Campaign concepts are explicitly speculative, separate from proof/results.
+const campaignDrafts = [
+  {src:'./assets/campaigns/one-look-three-moods.webp',alt:'Original draft artwork: One Look / Three Moods',title:'One Look / Three Moods',meta:'CONCEPT 01 / CREATOR STYLE',description:'A choice-led styling series from one documented creator-content lane. A possible next asset is a short transition reel with a genuine audience vote; no outcome is claimed.'},
+  {src:'./assets/campaigns/fit-check-first.webp',alt:'Original draft artwork: Fit Check / Before You Choose',title:'Fit Check / Before You Choose',meta:'CONCEPT 02 / SHOPPER HELP',description:'A proposed educational cover in the Sophyluxe content lane. Verify every measurement and garment detail against the approved size chart before creating follow-up posts.'},
+  {src:'./assets/campaigns/camera-ready-your-way.webp',alt:'Original draft artwork: Camera Ready, Your Way',title:'Camera Ready, Your Way',meta:'CONCEPT 03 / CREATOR PREP',description:'A self-initiated opener for a creator-preparation series. The next post would be selected from real comments, without promising beauty, reach or performance outcomes.'}
+];
+const campaignDialog = document.querySelector('#campaign-dialog');
+let activeCampaign = 0;
+let campaignTrigger = null;
+function showCampaign(index) {
+  activeCampaign = (index + campaignDrafts.length) % campaignDrafts.length;
+  const item = campaignDrafts[activeCampaign];
+  document.querySelector('#campaign-dialog-image').src = item.src;
+  document.querySelector('#campaign-dialog-image').alt = item.alt;
+  document.querySelector('#campaign-dialog-title').textContent = item.title;
+  document.querySelector('#campaign-dialog-meta').textContent = item.meta;
+  document.querySelector('#campaign-dialog-description').textContent = item.description;
+  document.querySelector('#campaign-dialog-count').textContent = `${String(activeCampaign + 1).padStart(2,'0')} / ${String(campaignDrafts.length).padStart(2,'0')}`;
+}
+document.querySelectorAll('[data-open-campaign]').forEach(button => button.addEventListener('click', () => {
+  campaignTrigger = button;
+  showCampaign(Number(button.dataset.openCampaign));
+  campaignDialog.showModal();
+}));
+document.querySelector('.campaign-dialog-close').addEventListener('click', () => campaignDialog.close());
+document.querySelector('.campaign-dialog-prev').addEventListener('click', () => showCampaign(activeCampaign - 1));
+document.querySelector('.campaign-dialog-next').addEventListener('click', () => showCampaign(activeCampaign + 1));
+campaignDialog.addEventListener('click', event => { if (event.target === campaignDialog) campaignDialog.close(); });
+campaignDialog.addEventListener('close', () => campaignTrigger?.focus());
+campaignDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showCampaign(activeCampaign - 1);
+  if (event.key === 'ArrowRight') showCampaign(activeCampaign + 1);
+});

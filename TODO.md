@@ -43,3 +43,8 @@
 ## [x] Original GitHub Pages deployment
 - The first published site is in a new, separate repository; the existing public `Social-Media-Portfolio` repository was not modified.
 - The repository-root Pages workflow succeeded previously. Continue to verify the latest redesign deployment before marking the new deploy outcome complete.
+
+## [x] Original graphic campaign concepts and drafts
+- Generate multiple original, out-of-the-box, non-generic graphic-design social campaign concepts and draft visuals; do not plagiarize existing campaigns, use generic AI colorways, invent results/approvals, or clash with the owner's documented work and visual identity.
+- Embed the campaign graphics in their own clearly labeled portfolio segment, keep concept status distinct from executed work, and ensure the segment and its viewing interactions function before deployment.
+- Review all changes for errors and immediately push and deploy the finished update.

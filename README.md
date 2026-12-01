@@ -18,11 +18,13 @@ Live portfolio: [https://shafiujimoh.github.io/shafiu-jimoh-social-media-portfol
 
 ## Updating content and evidence
 
-The verified evidence currently included in `public/assets/evidence/` was supplied in the Drive folder `SHAFIU SMM PORTFOLIO`. Keep the captions and date windows aligned with their screenshots. The period snapshots are deliberately not described as a controlled or causal before/after test.
+The verified evidence currently included in `assets/evidence/` was supplied in the Drive folder `SHAFIU SMM PORTFOLIO`. Keep the captions and date windows aligned with their screenshots. The period snapshots are deliberately not described as a controlled or causal before/after test.
 
 The 90-day sample calendar is rendered from the calendar data in `app.js`: Weeks 1–4 adapt the documented @modella546 proposal for 30 November–27 December 2026; Weeks 5–12 are illustrative extensions. Update each source label if the underlying plan or delivery status changes.
 
-The three cards in the video-edit section are honest placeholders because no finished editing samples were present in the source folder. Add approved files under `public/assets/edits/`, update `index.html` to embed them, and remove the placeholder note only when real samples are present. Keep image files in `public/assets/evidence/` and preserve descriptive alt text.
+The three cards in the video-edit section are honest placeholders because no finished editing samples were present in the source folder. Add approved files under `assets/edits/`, update `index.html` to embed them, and remove the placeholder note only when real samples are present. Keep image files in `assets/evidence/` and preserve descriptive alt text.
+
+The self-initiated campaign concepts are optimized WebP graphics in `assets/campaigns/` and are labeled as speculative drafts, not published or client-approved work; verify product details before publishing any follow-up creative.
 
 The CV PDF included for download is copied from the supplied Drive folder. Contact details and profile links are based on that CV.
 
@@ -35,4 +37,4 @@ The CV PDF included for download is copied from the supplied Drive folder. Conta
 
 ## Accessibility and behavior
 
-Semantic landmarks and headings, keyboard-usable navigation, reduced-motion support, a focusable screenshot dialog with Escape/arrow-key controls, descriptive image alternatives, and mobile-specific layouts are included.
+Semantic landmarks and headings, keyboard-usable navigation, reduced-motion support, focusable screenshot and campaign dialogs with Escape/arrow-key controls, descriptive image alternatives, and mobile-specific layouts are included.
